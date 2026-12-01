@@ -32,6 +32,8 @@ jobs:
         run: python -W error -m unittest test_client -v
       - name: WordPress plugin, the browser's sums
         run: node wordpress/tests/core.test.cjs
+      - name: Recipes
+        run: node recipes/tests/recipes.test.cjs
 
   wordpress:
     runs-on: ubuntu-latest

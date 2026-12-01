@@ -1,0 +1,28 @@
+# Gold price and an exchange rate as Home Assistant sensors, from the free Crystal Ball Markets rates API.
+# https://crystalballmarkets.com/markets/rates-api
+# Add to configuration.yaml, and to secrets.yaml:  cbm_site_key: <a secret of your own, 16 to 200 characters>
+# Replace https://your-site.com/rates with the page of your own site that shows the figures with the link
+# "Rates by Crystal Ball Markets" (https://crystalballmarkets.com/markets).
+rest:
+  - resource: https://crystalballmarkets.com/markets/api/v1/gold.json?site=https://your-site.com/rates
+    headers:
+      X-Site-Key: !secret cbm_site_key
+    scan_interval: 900
+    sensor:
+      - name: Gold price, India
+        unique_id: cbm_gold_india
+        value_template: "{{ (value_json.data.countries | selectattr('country', 'eq', 'IN') | first).price }}"
+        unit_of_measurement: INR
+        json_attributes_path: "$.data"
+        json_attributes:
+          - time
+          - usdPerOunce
+  - resource: https://crystalballmarkets.com/markets/api/v1/rates.json?site=https://your-site.com/rates
+    headers:
+      X-Site-Key: !secret cbm_site_key
+    scan_interval: 900
+    sensor:
+      - name: Indian rupees per US dollar
+        unique_id: cbm_usd_inr
+        value_template: "{{ value_json.data.rates.INR.rate }}"
+        unit_of_measurement: INR

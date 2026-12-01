@@ -19,6 +19,7 @@ There is also an [OpenAPI 3.1 description](https://crystalballmarkets.com/market
 | [`wordpress/`](wordpress) | [Crystal Ball Markets Rates](https://wordpress.org/plugins/crystal-ball-markets-rates/), in the WordPress.org plugin directory: a currency converter and gold value calculator as a block and as `[cbmarkets_converter]`, with `[cbmarkets_rate]`, `[cbmarkets_convert]`, `[cbmarkets_rates]` and `[cbmarkets_gold]` for figures inside a sentence |
 | [`chrome-extension/`](chrome-extension) | Chrome extension: a currency converter and gold value calculator in a toolbar pop-up, built on `rates.json` and `gold.json` |
 | [`examples/`](examples) | two web pages (the converter in four lines, and the API called by hand) and curl calls |
+| [`recipes/`](recipes) | the API in Google Sheets, Excel, Home Assistant, n8n and Make, with no package to install |
 
 ## Quick start
 
