@@ -5,7 +5,7 @@ The rates API in tools people already use, without writing an app.
 | Folder | Tool | What you get |
 | --- | --- | --- |
 | [`google-sheets/`](google-sheets) | Google Sheets (Apps Script) | `=CBM_RATE("USD", "INR")` and `=CBM_GOLD("IN")` |
-| [`excel/`](excel) | Excel (Power Query) | a refreshing table, a row a currency |
+| [`excel/`](excel) | Excel (Power Query) | a ready workbook, `rates.xlsx`: a table, a row a currency |
 | [`home-assistant/`](home-assistant) | Home Assistant | sensors for gold in your country and an exchange rate |
 | [`n8n/`](n8n) | n8n | a workflow, an item a currency every 15 minutes |
 | [`make/`](make) | Make | the HTTP module set up step by step |
