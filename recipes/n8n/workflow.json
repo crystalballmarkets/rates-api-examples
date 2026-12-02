@@ -1,0 +1,45 @@
+{
+  "name": "Crystal Ball Markets rates every 15 minutes",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "minutes", "minutesInterval": 15 }] }
+      },
+      "id": "a1f3c2d0-0001-4c1a-9a10-cbm000000001",
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://crystalballmarkets.com/markets/api/v1/rates.json",
+        "sendQuery": true,
+        "queryParameters": { "parameters": [{ "name": "site", "value": "https://your-site.com/rates" }] },
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [{ "name": "X-Site-Key", "value": "a-secret-of-your-own-16-plus" }] },
+        "options": {}
+      },
+      "id": "a1f3c2d0-0002-4c1a-9a10-cbm000000002",
+      "name": "Rates file",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item a currency: code, units per US dollar, source and time.\nconst file = $input.first().json;\nreturn Object.entries(file.data.rates).map(([code, r]) => ({ json: { code, rate: r.rate, source: r.source, time: r.time } }));"
+      },
+      "id": "a1f3c2d0-0003-4c1a-9a10-cbm000000003",
+      "name": "A row a currency",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "Every 15 minutes": { "main": [[{ "node": "Rates file", "type": "main", "index": 0 }]] },
+    "Rates file": { "main": [[{ "node": "A row a currency", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
